@@ -10,10 +10,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export function parseCart(raw: string | null): CartItems {
-  if (!raw) return {};
+  if (!raw) {
+    return {};
+  }
   try {
     const parsed: unknown = JSON.parse(raw);
-    if (!isRecord(parsed)) return {};
+    if (!isRecord(parsed)) {
+      return {};
+    }
     const result: CartItems = {};
     for (const [key, value] of Object.entries(parsed)) {
       const id = Number(key);
@@ -29,15 +33,24 @@ export function parseCart(raw: string | null): CartItems {
 }
 
 function readAll(): StoredCarts {
-  if (typeof localStorage === 'undefined') return {};
+  if (typeof localStorage === 'undefined') {
+    return {};
+  }
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? '{}');
-    if (!isRecord(parsed)) return {};
+    const parsed: unknown = JSON.parse(
+      localStorage.getItem(CART_STORAGE_KEY) ?? '{}',
+    );
+    if (!isRecord(parsed)) {
+      return {};
+    }
     const carts: StoredCarts = {};
     for (const [user, cart] of Object.entries(parsed)) {
       if (isRecord(cart)) {
         carts[user] = Object.fromEntries(
-          Object.entries(cart).map(([id, qty]) => [id, clampQuantity(Number(qty))]),
+          Object.entries(cart).map(([id, qty]) => [
+            id,
+            clampQuantity(Number(qty)),
+          ]),
         );
       }
     }
@@ -48,7 +61,9 @@ function readAll(): StoredCarts {
 }
 
 function writeAll(carts: StoredCarts): void {
-  if (typeof localStorage === 'undefined') return;
+  if (typeof localStorage === 'undefined') {
+    return;
+  }
   localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(carts));
 }
 

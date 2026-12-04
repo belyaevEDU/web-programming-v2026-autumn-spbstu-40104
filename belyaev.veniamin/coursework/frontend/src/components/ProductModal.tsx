@@ -17,15 +17,25 @@ export function ProductModal({good, onClose}: ProductModalProps) {
   const {user} = useAuth();
   const {countFor, add, setQuantity} = useCart();
   const navigate = useNavigate();
-  if (!good) return null;
+  if (!good) {
+    return null;
+  }
   const quantity = countFor(good.id);
 
   return (
-    <Modal open onClose={onClose} title="Карточка товара" wide className="product-modal">
+    <Modal
+      open
+      onClose={onClose}
+      title="Карточка товара"
+      wide
+      className="product-modal"
+    >
       <div className="product-modal-grid">
         <div className="product-modal-visual">
           <div className="product-labels product-modal-labels">
-            {good.isNew && <span className="product-label label-new">Новинка</span>}
+            {good.isNew && (
+              <span className="product-label label-new">Новинка</span>
+            )}
             {good.isHit && <span className="product-label label-hit">Хит</span>}
           </div>
           <img src={good.imageUrl} alt={good.name} />
@@ -44,7 +54,9 @@ export function ProductModal({good, onClose}: ProductModalProps) {
             ))}
           </dl>
           <div className="product-modal-buy">
-            <strong className="product-modal-price">{formatPrice(good.price)}</strong>
+            <strong className="product-modal-price">
+              {formatPrice(good.price)}
+            </strong>
             {!user ? (
               <button
                 className="button button-primary"
@@ -57,12 +69,19 @@ export function ProductModal({good, onClose}: ProductModalProps) {
                 Войти, чтобы купить
               </button>
             ) : quantity === 0 ? (
-              <button className="button button-primary" type="button" onClick={() => add(good.id)}>
+              <button
+                className="button button-primary"
+                type="button"
+                onClick={() => add(good.id)}
+              >
                 <CartIcon width={19} height={19} /> В корзину
               </button>
             ) : (
               <div className="modal-quantity-row">
-                <QuantityControl quantity={quantity} onChange={(next) => setQuantity(good.id, next)} />
+                <QuantityControl
+                  quantity={quantity}
+                  onChange={(next) => setQuantity(good.id, next)}
+                />
                 <span className="in-cart-hint">В корзине {quantity} шт.</span>
               </div>
             )}

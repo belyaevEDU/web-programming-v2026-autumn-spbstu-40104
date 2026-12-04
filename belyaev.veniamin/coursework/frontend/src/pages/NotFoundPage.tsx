@@ -9,8 +9,12 @@ export function NotFoundPage() {
       <h1>Такой страницы нет</h1>
       <p>Возможно, ссылка устарела или в адресе есть опечатка.</p>
       <div className="cart-empty-actions">
-        <Link className="button button-primary" to="/">На главную</Link>
-        <Link className="button button-secondary" to="/catalog">В каталог</Link>
+        <Link className="button button-primary" to="/">
+          На главную
+        </Link>
+        <Link className="button button-secondary" to="/catalog">
+          В каталог
+        </Link>
       </div>
     </section>
   );

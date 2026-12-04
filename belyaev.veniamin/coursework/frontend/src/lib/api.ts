@@ -45,7 +45,9 @@ interface RequestOptions extends RequestInit {
 }
 
 export function ensureCsrf(): Promise<string> {
-  if (csrfToken) return Promise.resolve(csrfToken);
+  if (csrfToken) {
+    return Promise.resolve(csrfToken);
+  }
   if (!csrfRequest) {
     csrfRequest = (async () => {
       const response = await fetch(`${API_ROOT}/auth/csrf`, {
@@ -53,7 +55,11 @@ export function ensureCsrf(): Promise<string> {
         headers: {Accept: 'application/json'},
       });
       if (!response.ok) {
-        throw new ApiError(response.status, 'csrf_unavailable', 'Не удалось подготовить форму.');
+        throw new ApiError(
+          response.status,
+          'csrf_unavailable',
+          'Не удалось подготовить форму.',
+        );
       }
       const data = (await response.json()) as {token: string};
       csrfToken = data.token;
@@ -102,7 +108,9 @@ async function request<T>(
     }
     if (response.status === 403 && payload.error?.code === 'csrf_invalid') {
       resetCsrf();
-      if (retryCsrf) return request<T>(path, options, false);
+      if (retryCsrf) {
+        return request<T>(path, options, false);
+      }
     }
     throw new ApiError(
       response.status,
@@ -111,16 +119,26 @@ async function request<T>(
       payload.error?.fields ?? {},
     );
   }
-  if (response.status === 204) return undefined as T;
+  if (response.status === 204) {
+    return undefined as T;
+  }
   return (await response.json()) as T;
 }
 
 function catalogPath(query: CatalogQuery): string {
   const params = new URLSearchParams();
-  for (const category of query.categories) params.append('category', category);
-  for (const color of query.colors) params.append('color', color);
-  if (query.priceMin !== null) params.set('price_min', String(query.priceMin));
-  if (query.priceMax !== null) params.set('price_max', String(query.priceMax));
+  for (const category of query.categories) {
+    params.append('category', category);
+  }
+  for (const color of query.colors) {
+    params.append('color', color);
+  }
+  if (query.priceMin !== null) {
+    params.set('price_min', String(query.priceMin));
+  }
+  if (query.priceMax !== null) {
+    params.set('price_max', String(query.priceMax));
+  }
   params.set('sort', query.sort);
   params.set('order', query.order);
   params.set('page', String(query.page));
@@ -138,7 +156,9 @@ export const api = {
         });
         return data.user;
       } catch (error) {
-        if (error instanceof ApiError && error.status === 401) return null;
+        if (error instanceof ApiError && error.status === 401) {
+          return null;
+        }
         throw error;
       }
     },

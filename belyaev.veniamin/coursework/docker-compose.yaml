@@ -3,8 +3,8 @@ name: gadgethub
 x-logging: &default-logging
   driver: json-file
   options:
-    max-size: "10m"
-    max-file: "3"
+    max-size: '10m'
+    max-file: '3'
 
 x-security: &default-security
   read_only: true
@@ -21,9 +21,10 @@ services:
       POSTGRES_DB: gadgethub
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
-      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?Set DB_MIGRATOR_PASSWORD in .env}
+      DB_MIGRATOR_PASSWORD:
+        ${DB_MIGRATOR_PASSWORD:?Set DB_MIGRATOR_PASSWORD in .env}
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
-      POSTGRES_INITDB_ARGS: "--data-checksums --auth-host=scram-sha-256"
+      POSTGRES_INITDB_ARGS: '--data-checksums --auth-host=scram-sha-256'
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./deploy/postgres/init-roles.sh:/docker-entrypoint-initdb.d/001-init-roles.sh:ro
@@ -38,10 +39,10 @@ services:
       - SETGID
       - SETUID
     mem_limit: 512m
-    cpus: "1.0"
+    cpus: '1.0'
     pids_limit: 200
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d gadgethub"]
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d gadgethub']
       interval: 5s
       timeout: 3s
       retries: 12
@@ -56,18 +57,19 @@ services:
     build:
       context: .
       dockerfile: deploy/docker/backend.Dockerfile
-    user: "65532:65532"
-    entrypoint: ["/app/manage"]
-    command: ["bootstrap"]
-    restart: "no"
+    user: '65532:65532'
+    entrypoint: ['/app/manage']
+    command: ['bootstrap']
+    restart: 'no'
     environment:
       DB_HOST: db
-      DB_PORT: "5432"
+      DB_PORT: '5432'
       DB_NAME: gadgethub
       DB_USER: gadgethub_app
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       DB_MIGRATOR_USER: gadgethub_migrator
-      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?Set DB_MIGRATOR_PASSWORD in .env}
+      DB_MIGRATOR_PASSWORD:
+        ${DB_MIGRATOR_PASSWORD:?Set DB_MIGRATOR_PASSWORD in .env}
       DB_SSLMODE: disable
       SEED_USERNAME: ${SEED_USERNAME:-demo}
       SEED_PASSWORD: ${SEED_PASSWORD:?Set SEED_PASSWORD in .env}
@@ -80,7 +82,7 @@ services:
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=16m
     mem_limit: 256m
-    cpus: "0.5"
+    cpus: '0.5'
     pids_limit: 64
     logging: *default-logging
     networks:
@@ -90,11 +92,11 @@ services:
     # Built by bootstrap; both services use the same image.
     image: gadgethub-backend:local
     restart: unless-stopped
-    user: "65532:65532"
+    user: '65532:65532'
     environment:
-      HTTP_ADDR: ":8080"
+      HTTP_ADDR: ':8080'
       DB_HOST: db
-      DB_PORT: "5432"
+      DB_PORT: '5432'
       DB_NAME: gadgethub
       DB_USER: gadgethub_app
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
@@ -105,7 +107,7 @@ services:
       TRUSTED_PROXIES: 172.30.0.0/24
       LOG_LEVEL: ${LOG_LEVEL:-info}
     expose:
-      - "8080"
+      - '8080'
     depends_on:
       db:
         condition: service_healthy
@@ -115,10 +117,18 @@ services:
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=32m
     mem_limit: 256m
-    cpus: "1.0"
+    cpus: '1.0'
     pids_limit: 128
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health/ready"]
+      test:
+        [
+          'CMD',
+          'wget',
+          '-q',
+          '-O',
+          '/dev/null',
+          'http://127.0.0.1:8080/health/ready',
+        ]
       interval: 10s
       timeout: 3s
       retries: 6
@@ -136,7 +146,7 @@ services:
       dockerfile: deploy/docker/frontend.Dockerfile
     restart: unless-stopped
     ports:
-      - "${APP_PORT:-8080}:8080"
+      - '${APP_PORT:-8080}:8080'
     depends_on:
       backend:
         condition: service_healthy
@@ -144,10 +154,18 @@ services:
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=32m
     mem_limit: 128m
-    cpus: "0.5"
+    cpus: '0.5'
     pids_limit: 128
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      test:
+        [
+          'CMD',
+          'wget',
+          '-q',
+          '-O',
+          '/dev/null',
+          'http://127.0.0.1:8080/healthz',
+        ]
       interval: 10s
       timeout: 3s
       retries: 6
@@ -173,4 +191,3 @@ networks:
     ipam:
       config:
         - subnet: 172.31.0.0/24
-

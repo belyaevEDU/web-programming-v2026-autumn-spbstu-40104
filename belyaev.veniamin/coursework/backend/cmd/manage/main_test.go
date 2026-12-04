@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"os"
+	"reflect"
 	"testing"
 )
 
@@ -15,7 +16,17 @@ func TestMergeGoodsUsesOriginalNames(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if string(raw) != string(original) {
+	var fromSeed, fromTask []struct {
+		ID   int64  `json:"id"`
+		Name string `json:"name"`
+	}
+	if err := json.Unmarshal(raw, &fromSeed); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(original, &fromTask); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(fromSeed, fromTask) {
 		t.Fatal("seed goods.json differs from the original task file")
 	}
 	details, err := os.ReadFile("../../seed/details.json")

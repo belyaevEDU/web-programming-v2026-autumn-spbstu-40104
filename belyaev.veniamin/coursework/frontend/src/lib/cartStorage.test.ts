@@ -6,7 +6,10 @@ describe('cart storage', () => {
 
   it('ignores malformed and invalid quantities', () => {
     expect(parseCart('nope')).toEqual({});
-    expect(parseCart('{"1": 0, "2": -2, "3": 2.8, "4": 4}')).toEqual({3: 2, 4: 4});
+    expect(parseCart('{"1": 0, "2": -2, "3": 2.8, "4": 4}')).toEqual({
+      3: 2,
+      4: 4,
+    });
   });
 
   it('keeps carts isolated by user', () => {
@@ -14,6 +17,8 @@ describe('cart storage', () => {
     saveCart('bob', {2: 4});
     expect(loadCart('alice')).toEqual({1: 2, 3: 1});
     expect(loadCart('bob')).toEqual({2: 4});
-    expect(JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? '{}')).toHaveProperty('alice');
+    expect(
+      JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? '{}'),
+    ).toHaveProperty('alice');
   });
 });

@@ -19,9 +19,12 @@ export function Carousel({items, onSelect, label}: CarouselProps) {
     return <p className="empty-note">Товары скоро появятся.</p>;
   }
 
-  const visible = Array.from({length: Math.min(VISIBLE, items.length)}, (_, offset) => {
-    return items[(start + offset) % items.length];
-  });
+  const visible = Array.from(
+    {length: Math.min(VISIBLE, items.length)},
+    (_, offset) => {
+      return items[(start + offset) % items.length];
+    },
+  );
 
   return (
     <div className="carousel" aria-label={label}>
@@ -30,14 +33,20 @@ export function Carousel({items, onSelect, label}: CarouselProps) {
           className="carousel-arrow carousel-arrow-left"
           type="button"
           aria-label="Предыдущие товары"
-          onClick={() => setStart((current) => (current - 1 + items.length) % items.length)}
+          onClick={() =>
+            setStart((current) => (current - 1 + items.length) % items.length)
+          }
         >
           <ChevronLeft width={28} height={28} />
         </button>
       )}
       <div className="carousel-track">
         {visible.map((good, index) => (
-          <ProductCard key={`${good.id}-${index}`} good={good} onOpen={onSelect} />
+          <ProductCard
+            key={`${good.id}-${index}`}
+            good={good}
+            onOpen={onSelect}
+          />
         ))}
       </div>
       {items.length > VISIBLE && (

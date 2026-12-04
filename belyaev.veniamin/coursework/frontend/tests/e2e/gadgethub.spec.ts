@@ -4,20 +4,29 @@ const username = process.env.GH_DEMO_USER ?? 'demo';
 const password = process.env.GH_DEMO_PASSWORD ?? '';
 
 test.describe('Gadget Hub browser scenarios', () => {
-  test.skip(!password, 'Demo password is not available; run make e2e so it can read .env.');
+  test.skip(
+    !password,
+    'Demo password is not available; run make e2e so it can read .env.',
+  );
 
   async function login(page: Page) {
     await page.goto('/login');
     await page.getByLabel('Логин').fill(username);
     await page.getByLabel('Пароль').fill(password);
     await page.getByRole('button', {name: 'Войти', exact: true}).click();
-    await expect(page.getByRole('heading', {name: 'Хиты продаж'})).toBeVisible();
+    await expect(
+      page.getByRole('heading', {name: 'Хиты продаж'}),
+    ).toBeVisible();
   }
 
-  test('protected routes require a session and login opens the home page', async ({page}) => {
+  test('protected routes require a session and login opens the home page', async ({
+    page,
+  }) => {
     await page.goto('/catalog');
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole('heading', {name: 'Вход в аккаунт'})).toBeVisible();
+    await expect(
+      page.getByRole('heading', {name: 'Вход в аккаунт'}),
+    ).toBeVisible();
 
     await login(page);
     await expect(page).toHaveURL(/\/$/);
@@ -27,7 +36,9 @@ test.describe('Gadget Hub browser scenarios', () => {
     await expect(page.getByRole('link', {name: 'Войти'})).toBeVisible();
   });
 
-  test('catalog filters, product modal, cart and checkout work end to end', async ({page}) => {
+  test('catalog filters, product modal, cart and checkout work end to end', async ({
+    page,
+  }) => {
     await login(page);
     await page.getByRole('link', {name: 'Каталог', exact: true}).click();
     await expect(page).toHaveURL(/\/catalog$/);
@@ -40,7 +51,10 @@ test.describe('Gadget Hub browser scenarios', () => {
 
     await page.locator('.product-card').first().click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await page.getByRole('dialog').getByRole('button', {name: 'В корзину'}).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', {name: 'В корзину'})
+      .click();
     await page.getByRole('button', {name: 'Закрыть'}).click();
     await expect(page.getByRole('link', {name: /Корзина/})).toContainText('1');
 
@@ -51,18 +65,26 @@ test.describe('Gadget Hub browser scenarios', () => {
     await page.getByLabel('Телефон *').fill('123');
     await page.getByLabel('E-mail').fill('bad@example');
     await page.getByRole('button', {name: 'Оформить заказ'}).click();
-    await expect(page.getByText('Введите корректный номер телефона')).toBeVisible();
+    await expect(
+      page.getByText('Введите корректный номер телефона'),
+    ).toBeVisible();
     await expect(page.getByText('Введите корректный e-mail')).toBeVisible();
 
     await page.getByLabel('Телефон *').fill('+7 (999) 123-45-67');
     await page.getByLabel('E-mail').fill('e2e@example.ru');
     await page.getByRole('radio', {name: 'Доставка'}).check();
-    await page.getByLabel('Адрес доставки *').fill('Санкт-Петербург, Невский проспект, 1');
+    await page
+      .getByLabel('Адрес доставки *')
+      .fill('Санкт-Петербург, Невский проспект, 1');
     await page.getByLabel('Способ оплаты').selectOption('card');
     await page.getByRole('button', {name: 'Оформить заказ'}).click();
 
-    await expect(page.getByRole('heading', {name: 'Спасибо за заказ!'})).toBeVisible();
-    await expect(page.locator('.success-text')).toContainText('заказ успешно оформлен');
+    await expect(
+      page.getByRole('heading', {name: 'Спасибо за заказ!'}),
+    ).toBeVisible();
+    await expect(page.locator('.success-text')).toContainText(
+      'заказ успешно оформлен',
+    );
 
     await page.getByRole('button', {name: 'История заказов'}).click();
     const orderRow = page.locator('.order-history-row').first();

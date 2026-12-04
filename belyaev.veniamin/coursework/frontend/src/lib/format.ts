@@ -20,9 +20,15 @@ export function formatDate(value: string): string {
 export function plural(count: number, forms: [string, string, string]): string {
   const abs = Math.abs(count) % 100;
   const tail = abs % 10;
-  if (abs > 10 && abs < 20) return forms[2];
-  if (tail > 1 && tail < 5) return forms[1];
-  if (tail === 1) return forms[0];
+  if (abs > 10 && abs < 20) {
+    return forms[2];
+  }
+  if (tail > 1 && tail < 5) {
+    return forms[1];
+  }
+  if (tail === 1) {
+    return forms[0];
+  }
   return forms[2];
 }
 
@@ -31,7 +37,9 @@ export function itemCountLabel(count: number): string {
 }
 
 export function clampQuantity(value: number): number {
-  if (!Number.isFinite(value)) return 0;
+  if (!Number.isFinite(value)) {
+    return 0;
+  }
   return Math.min(99, Math.max(0, Math.trunc(value)));
 }
 

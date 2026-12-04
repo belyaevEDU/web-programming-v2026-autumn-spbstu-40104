@@ -1,5 +1,5 @@
 @font-face {
-  font-family: 'Rubik';
+  font-family: Rubik;
   src: url('/fonts/Rubik-VariableFont_wght.ttf') format('truetype');
   font-weight: 300 900;
   font-style: normal;
@@ -19,7 +19,12 @@
   --white: #fff;
   --danger: #dc2f45;
   --radius: 20px;
-  --shadow: 0 18px 48px rgba(23, 30, 55, 0.12);
+  --shadow: 0 18px 48px rgb(23 30 55 / 0.12);
+  --motion-fast: 0.15s;
+  --motion-base: 0.2s;
+  --motion-slow: 0.25s;
+  --motion-spin: 0.8s;
+
   color-scheme: light;
 }
 
@@ -40,7 +45,12 @@ body {
   min-height: 100vh;
   background: var(--white);
   color: var(--ink);
-  font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family:
+    Rubik,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -86,7 +96,7 @@ fieldset {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(17, 94, 251, 0.35);
+  outline: 3px solid rgb(17 94 251 / 0.35);
   outline-offset: 2px;
 }
 
@@ -110,7 +120,7 @@ fieldset {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgb(255 255 255 / 0.96);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(10px);
 }
@@ -167,7 +177,9 @@ fieldset {
   color: var(--ink-soft);
   font-size: 15px;
   font-weight: 500;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    color var(--motion-fast) ease,
+    background var(--motion-fast) ease;
 }
 
 .nav-link:hover,
@@ -223,7 +235,10 @@ fieldset {
   font-size: 15px;
   font-weight: 600;
   line-height: 1.2;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition:
+    background var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    transform var(--motion-fast) ease;
 }
 
 .button:not(:disabled):active {
@@ -309,7 +324,9 @@ fieldset {
   background: #fff;
   color: var(--ink);
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease;
 }
 
 .form-field input::placeholder {
@@ -319,7 +336,7 @@ fieldset {
 .form-field input:focus,
 .form-field select:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(17, 94, 251, 0.13);
+  box-shadow: 0 0 0 3px rgb(17 94 251 / 0.13);
 }
 
 .form-field.has-error input,
@@ -349,10 +366,11 @@ fieldset {
   gap: 9px;
   color: var(--ink-soft);
   font-size: 14px;
+  line-height: 1.3;
   cursor: pointer;
 }
 
-.check-row input {
+.check-row input[type='checkbox'] {
   width: 18px;
   height: 18px;
   margin: 0;
@@ -398,11 +416,13 @@ fieldset {
   border: 3px solid #dbe5ff;
   border-top-color: var(--blue);
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: spin var(--motion-spin) linear infinite;
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Home */
@@ -471,9 +491,11 @@ fieldset {
   border-radius: 50%;
   background: #fff;
   color: var(--ink);
-  box-shadow: 0 9px 25px rgba(20, 30, 60, 0.13);
+  box-shadow: 0 9px 25px rgb(20 30 60 / 0.13);
   transform: translateY(-50%);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
 }
 
 .carousel-arrow:hover {
@@ -507,12 +529,15 @@ fieldset {
   border-radius: var(--radius);
   background: #fff;
   cursor: pointer;
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    box-shadow var(--motion-base) ease,
+    transform var(--motion-base) ease,
+    border-color var(--motion-base) ease;
 }
 
 .product-card:hover {
   border-color: #d6def0;
-  box-shadow: 0 18px 42px rgba(30, 43, 80, 0.1);
+  box-shadow: 0 18px 42px rgb(30 43 80 / 0.1);
   transform: translateY(-3px);
 }
 
@@ -560,7 +585,7 @@ fieldset {
   padding: 3% 4%;
   object-fit: contain;
   mix-blend-mode: multiply;
-  transition: transform 0.25s ease;
+  transition: transform var(--motion-slow) ease;
 }
 
 .product-card:hover .product-image {
@@ -649,18 +674,6 @@ fieldset {
   line-height: 1;
 }
 
-.quantity-control button:hover:not(:disabled) {
-  background: var(--blue-soft);
-  color: var(--blue);
-}
-
-.quantity-value {
-  min-width: 32px;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 600;
-}
-
 .quantity-compact {
   height: 38px;
   width: 100%;
@@ -670,8 +683,20 @@ fieldset {
   width: 34px;
 }
 
+.quantity-value {
+  min-width: 32px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .quantity-compact .quantity-value {
   flex: 1;
+}
+
+.quantity-control button:hover:not(:disabled) {
+  background: var(--blue-soft);
+  color: var(--blue);
 }
 
 .benefits-grid {
@@ -749,7 +774,7 @@ fieldset {
   line-height: 1.45;
 }
 
-a.contacts-grid > *:hover {
+.contacts-grid > *:hover {
   border-color: var(--blue);
 }
 
@@ -835,7 +860,7 @@ a.contacts-grid > *:hover {
   border: 1px solid var(--line);
   border-radius: 26px;
   background: #fff;
-  box-shadow: 0 22px 60px rgba(24, 37, 75, 0.08);
+  box-shadow: 0 22px 60px rgb(24 37 75 / 0.08);
 }
 
 .login-copy {
@@ -864,7 +889,7 @@ a.contacts-grid > *:hover {
   letter-spacing: -0.045em;
 }
 
-.login-copy > p:not(.eyebrow) {
+.login-copy-text {
   max-width: 340px;
   margin-top: 15px;
   color: var(--ink-soft);
@@ -937,7 +962,7 @@ a.contacts-grid > *:hover {
   background: #fff;
   color: var(--ink-soft);
   font-size: 13.5px;
-  transition: all 0.15s ease;
+  transition: all var(--motion-fast) ease;
 }
 
 .chip:hover {
@@ -1009,7 +1034,7 @@ a.contacts-grid > *:hover {
   pointer-events: none;
 }
 
-.price-inputs input {
+.price-inputs input[inputmode] {
   width: 100%;
   height: 40px;
   padding: 7px 8px 7px 30px;
@@ -1031,10 +1056,6 @@ a.contacts-grid > *:hover {
   margin-top: 11px;
 }
 
-.check-row {
-  line-height: 1.3;
-}
-
 .color-row {
   color: var(--ink-soft);
 }
@@ -1048,17 +1069,49 @@ a.contacts-grid > *:hover {
   background: #ddd;
 }
 
-.color-swatch[data-color='Белый'] { background: #f8f8f8; }
-.color-swatch[data-color='Черный'] { background: #24262d; }
-.color-swatch[data-color='Серый'] { background: #9ba1ad; }
-.color-swatch[data-color='Синий'] { background: #2d62df; }
-.color-swatch[data-color='Голубой'] { background: #5fc8e0; }
-.color-swatch[data-color='Зеленый'] { background: #3faf6b; }
-.color-swatch[data-color='Красный'] { background: #db3d45; }
-.color-swatch[data-color='Розовый'] { background: #ef77ae; }
-.color-swatch[data-color='Фиолетовый'] { background: #7c55d9; }
-.color-swatch[data-color='Желтый'] { background: #f4c62c; }
-.color-swatch[data-color='Бежевый'] { background: #d9c3a7; }
+.color-swatch[data-color='Белый'] {
+  background: #f8f8f8;
+}
+
+.color-swatch[data-color='Черный'] {
+  background: #24262d;
+}
+
+.color-swatch[data-color='Серый'] {
+  background: #9ba1ad;
+}
+
+.color-swatch[data-color='Синий'] {
+  background: #2d62df;
+}
+
+.color-swatch[data-color='Голубой'] {
+  background: #5fc8e0;
+}
+
+.color-swatch[data-color='Зеленый'] {
+  background: #3faf6b;
+}
+
+.color-swatch[data-color='Красный'] {
+  background: #db3d45;
+}
+
+.color-swatch[data-color='Розовый'] {
+  background: #ef77ae;
+}
+
+.color-swatch[data-color='Фиолетовый'] {
+  background: #7c55d9;
+}
+
+.color-swatch[data-color='Желтый'] {
+  background: #f4c62c;
+}
+
+.color-swatch[data-color='Бежевый'] {
+  background: #d9c3a7;
+}
 
 .filter-hint {
   color: var(--muted);
@@ -1075,7 +1128,7 @@ a.contacts-grid > *:hover {
   gap: 8px;
 }
 
-.filter-actions .button {
+.filters .filter-actions .button {
   min-height: 42px;
 }
 
@@ -1144,9 +1197,9 @@ a.contacts-grid > *:hover {
   justify-content: center;
   padding: 24px;
   overflow-y: auto;
-  background: rgba(12, 17, 31, 0.58);
+  background: rgb(12 17 31 / 0.58);
   backdrop-filter: blur(3px);
-  animation: fade-in 0.15s ease;
+  animation: fade-in var(--motion-fast) ease;
 }
 
 .modal {
@@ -1158,7 +1211,7 @@ a.contacts-grid > *:hover {
   border-radius: 22px;
   background: #fff;
   box-shadow: var(--shadow);
-  animation: modal-in 0.2s ease;
+  animation: modal-in var(--motion-base) ease;
 }
 
 .modal-wide {
@@ -1207,11 +1260,16 @@ a.contacts-grid > *:hover {
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes modal-in {
-  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
 }
 
 .product-modal {
@@ -1390,7 +1448,7 @@ a.contacts-grid > *:hover {
   justify-content: center;
 }
 
-.cart-check input {
+.cart-check input[type='checkbox'] {
   width: 18px;
   height: 18px;
   accent-color: var(--blue);
@@ -1507,7 +1565,7 @@ a.contacts-grid > *:hover {
   font-weight: 500;
 }
 
-.radio-card input {
+.radio-card input[type='radio'] {
   width: 16px;
   height: 16px;
   margin: 0;
@@ -1627,7 +1685,7 @@ a.contacts-grid > *:hover {
   margin-bottom: 22px;
   color: var(--muted);
   font-size: 13.5px;
-  transition: color 0.15s ease;
+  transition: color var(--motion-fast) ease;
 }
 
 .back-link:hover {
@@ -1808,7 +1866,7 @@ a.contacts-grid > *:hover {
 }
 
 /* Responsive */
-@media (max-width: 1080px) {
+@media (width <= 1080px) {
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1850,7 +1908,7 @@ a.contacts-grid > *:hover {
   }
 }
 
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .container {
     width: min(100% - 32px, 680px);
   }
@@ -1864,8 +1922,13 @@ a.contacts-grid > *:hover {
     display: none;
   }
 
-  .carousel-arrow-left { left: -12px; }
-  .carousel-arrow-right { right: -12px; }
+  .carousel-arrow-left {
+    left: -12px;
+  }
+
+  .carousel-arrow-right {
+    right: -12px;
+  }
 
   .catalog-layout {
     display: flex;
@@ -1954,7 +2017,7 @@ a.contacts-grid > *:hover {
   }
 }
 
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .container {
     width: calc(100% - 28px);
   }
@@ -1982,7 +2045,7 @@ a.contacts-grid > *:hover {
     font-size: 13px;
   }
 
-  .nav-link span:not(.cart-badge) {
+  .nav-label {
     display: none;
   }
 
@@ -2038,8 +2101,13 @@ a.contacts-grid > *:hover {
     display: flex;
   }
 
-  .carousel-arrow-left { left: 6px; }
-  .carousel-arrow-right { right: 6px; }
+  .carousel-arrow-left {
+    left: 6px;
+  }
+
+  .carousel-arrow-right {
+    right: 6px;
+  }
 
   .benefits-grid,
   .contacts-grid {
@@ -2208,11 +2276,12 @@ a.contacts-grid > *:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  :root {
+    --motion-fast: 0.01ms;
+    --motion-base: 0.01ms;
+    --motion-slow: 0.01ms;
+    --motion-spin: 0.01ms;
+
+    scroll-behavior: auto;
   }
 }

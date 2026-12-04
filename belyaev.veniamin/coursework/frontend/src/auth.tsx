@@ -29,11 +29,17 @@ export function AuthProvider({children}: {children: ReactNode}) {
       try {
         await api.auth.ensureCsrf();
         const current = await api.auth.me();
-        if (active) setUser(current);
+        if (active) {
+          setUser(current);
+        }
       } catch {
-        if (active) setUser(null);
+        if (active) {
+          setUser(null);
+        }
       } finally {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       }
     }
     void bootstrap();
@@ -66,6 +72,8 @@ export function AuthProvider({children}: {children: ReactNode}) {
 
 export function useAuth(): AuthContextValue {
   const value = useContext(AuthContext);
-  if (!value) throw new Error('useAuth must be used inside AuthProvider');
+  if (!value) {
+    throw new Error('useAuth must be used inside AuthProvider');
+  }
   return value;
 }

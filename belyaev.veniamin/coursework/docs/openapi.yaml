@@ -24,7 +24,7 @@ paths:
       summary: Проверка процесса
       security: []
       responses:
-        "200":
+        '200':
           description: Процесс работает
           content:
             application/json:
@@ -42,7 +42,7 @@ paths:
       summary: Проверка доступности PostgreSQL
       security: []
       responses:
-        "200":
+        '200':
           description: Сервис готов
           content:
             application/json:
@@ -52,23 +52,25 @@ paths:
                   status:
                     type: string
                     const: ready
-        "503":
+        '503':
           description: База данных недоступна
 
   /api/v1/auth/csrf:
     get:
       tags: [Auth]
       summary: Выдать CSRF-токен
-      description: Устанавливает cookie `gh_csrf` и возвращает тот же токен для заголовка `X-CSRF-Token`.
+      description:
+        Устанавливает cookie `gh_csrf` и возвращает тот же токен для заголовка
+        `X-CSRF-Token`.
       security: []
       responses:
-        "200":
+        '200':
           description: Токен выдан
           headers:
             Set-Cookie:
               schema:
                 type: string
-              description: "`gh_csrf=<token>; Path=/; SameSite=Lax`"
+              description: '`gh_csrf=<token>; Path=/; SameSite=Lax`'
           content:
             application/json:
               schema:
@@ -84,7 +86,7 @@ paths:
       summary: Вход
       security: []
       parameters:
-        - $ref: "#/components/parameters/CsrfToken"
+        - $ref: '#/components/parameters/CsrfToken'
       requestBody:
         required: true
         content:
@@ -103,7 +105,7 @@ paths:
                   maxLength: 512
                   format: password
       responses:
-        "200":
+        '200':
           description: Вход выполнен, установлена cookie `gh_session`
           headers:
             Set-Cookie:
@@ -116,23 +118,25 @@ paths:
                 required: [user]
                 properties:
                   user:
-                    $ref: "#/components/schemas/User"
-        "400":
-          $ref: "#/components/responses/ValidationError"
-        "401":
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
           description: Неверный логин или пароль
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorEnvelope"
+                $ref: '#/components/schemas/ErrorEnvelope'
               example:
                 error:
                   code: invalid_credentials
-                  message: "Такого пользователя нет, возможно неправильный логин или пароль — проверьте данные"
+                  message:
+                    'Такого пользователя нет, возможно неправильный логин или
+                    пароль — проверьте данные'
                   requestId: 4e91c2
-        "403":
-          $ref: "#/components/responses/CsrfError"
-        "429":
+        '403':
+          $ref: '#/components/responses/CsrfError'
+        '429':
           description: Слишком много попыток входа
           headers:
             Retry-After:
@@ -142,7 +146,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorEnvelope"
+                $ref: '#/components/schemas/ErrorEnvelope'
 
   /api/v1/auth/logout:
     post:
@@ -151,14 +155,14 @@ paths:
       security:
         - cookieAuth: []
       parameters:
-        - $ref: "#/components/parameters/CsrfToken"
+        - $ref: '#/components/parameters/CsrfToken'
       responses:
-        "204":
+        '204':
           description: Сессия удалена
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "403":
-          $ref: "#/components/responses/CsrfError"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/CsrfError'
 
   /api/v1/auth/me:
     get:
@@ -167,7 +171,7 @@ paths:
       security:
         - cookieAuth: []
       responses:
-        "200":
+        '200':
           description: Пользователь
           content:
             application/json:
@@ -176,9 +180,9 @@ paths:
                 required: [user]
                 properties:
                   user:
-                    $ref: "#/components/schemas/User"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
 
   /api/v1/showcase:
     get:
@@ -187,14 +191,14 @@ paths:
       description: Публичный список хитов и новинок.
       security: []
       responses:
-        "200":
+        '200':
           description: Хиты и новинки
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Showcase"
-        "500":
-          $ref: "#/components/responses/InternalError"
+                $ref: '#/components/schemas/Showcase'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /api/v1/goods:
     get:
@@ -255,7 +259,9 @@ paths:
             default: desc
         - name: page
           in: query
-          description: Если страница больше последней, возвращается последняя непустая страница.
+          description:
+            Если страница больше последней, возвращается последняя непустая
+            страница.
           schema:
             type: integer
             minimum: 1
@@ -268,22 +274,22 @@ paths:
             maximum: 100
             default: 9
       responses:
-        "200":
+        '200':
           description: Страница каталога
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/GoodPage"
-        "400":
+                $ref: '#/components/schemas/GoodPage'
+        '400':
           description: Некорректные параметры
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorEnvelope"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "500":
-          $ref: "#/components/responses/InternalError"
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /api/v1/goods/{id}:
     get:
@@ -300,28 +306,28 @@ paths:
             format: int64
             minimum: 1
       responses:
-        "200":
+        '200':
           description: Товар
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Good"
-        "400":
+                $ref: '#/components/schemas/Good'
+        '400':
           description: Некорректный идентификатор
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorEnvelope"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "404":
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
           description: Товар не найден
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorEnvelope"
-        "500":
-          $ref: "#/components/responses/InternalError"
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /api/v1/catalog/facets:
     get:
@@ -330,16 +336,16 @@ paths:
       security:
         - cookieAuth: []
       responses:
-        "200":
+        '200':
           description: Категории, цвета и диапазон цен
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Facets"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "500":
-          $ref: "#/components/responses/InternalError"
+                $ref: '#/components/schemas/Facets'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /api/v1/orders:
     get:
@@ -348,7 +354,7 @@ paths:
       security:
         - cookieAuth: []
       responses:
-        "200":
+        '200':
           description: Заказы пользователя, новые сверху
           content:
             application/json:
@@ -359,11 +365,11 @@ paths:
                   orders:
                     type: array
                     items:
-                      $ref: "#/components/schemas/Order"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "500":
-          $ref: "#/components/responses/InternalError"
+                      $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
     post:
       tags: [Orders]
@@ -374,16 +380,16 @@ paths:
       security:
         - cookieAuth: []
       parameters:
-        - $ref: "#/components/parameters/CsrfToken"
-        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: '#/components/parameters/CsrfToken'
+        - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateOrder"
+              $ref: '#/components/schemas/CreateOrder'
       responses:
-        "201":
+        '201':
           description: Заказ создан
           content:
             application/json:
@@ -392,8 +398,8 @@ paths:
                 required: [order]
                 properties:
                   order:
-                    $ref: "#/components/schemas/Order"
-        "200":
+                    $ref: '#/components/schemas/Order'
+        '200':
           description: Заказ уже был создан с этим ключом идемпотентности
           content:
             application/json:
@@ -402,19 +408,19 @@ paths:
                 required: [order]
                 properties:
                   order:
-                    $ref: "#/components/schemas/Order"
-        "400":
+                    $ref: '#/components/schemas/Order'
+        '400':
           description: Ошибка валидации, пустая корзина или недоступный товар
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorEnvelope"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "403":
-          $ref: "#/components/responses/CsrfError"
-        "500":
-          $ref: "#/components/responses/InternalError"
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/CsrfError'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
   /api/v1/orders/{number}:
     get:
@@ -433,7 +439,7 @@ paths:
             format: int64
             minimum: 100001
       responses:
-        "200":
+        '200':
           description: Заказ найден
           content:
             application/json:
@@ -442,17 +448,17 @@ paths:
                 required: [order]
                 properties:
                   order:
-                    $ref: "#/components/schemas/Order"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "404":
+                    $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
           description: Заказ не найден или принадлежит другому пользователю
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ErrorEnvelope"
-        "500":
-          $ref: "#/components/responses/InternalError"
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '500':
+          $ref: '#/components/responses/InternalError'
 
 components:
   securitySchemes:
@@ -478,7 +484,7 @@ components:
         type: string
         minLength: 8
         maxLength: 128
-        pattern: "^[A-Za-z0-9_-]+$"
+        pattern: '^[A-Za-z0-9_-]+$'
         examples: [8e1e4a52-7a1f-4d5d-9f2a-order_1]
 
   responses:
@@ -487,7 +493,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/ErrorEnvelope"
+            $ref: '#/components/schemas/ErrorEnvelope'
           example:
             error:
               code: unauthorized
@@ -498,7 +504,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/ErrorEnvelope"
+            $ref: '#/components/schemas/ErrorEnvelope'
           example:
             error:
               code: csrf_invalid
@@ -509,7 +515,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/ErrorEnvelope"
+            $ref: '#/components/schemas/ErrorEnvelope'
           example:
             error:
               code: validation_failed
@@ -522,7 +528,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/ErrorEnvelope"
+            $ref: '#/components/schemas/ErrorEnvelope'
 
   schemas:
     User:
@@ -589,7 +595,7 @@ components:
         imageUrl:
           type: string
         specs:
-          $ref: "#/components/schemas/GoodSpecs"
+          $ref: '#/components/schemas/GoodSpecs'
 
     GoodPage:
       type: object
@@ -598,7 +604,7 @@ components:
         items:
           type: array
           items:
-            $ref: "#/components/schemas/Good"
+            $ref: '#/components/schemas/Good'
         total:
           type: integer
         page:
@@ -636,11 +642,11 @@ components:
         hits:
           type: array
           items:
-            $ref: "#/components/schemas/Good"
+            $ref: '#/components/schemas/Good'
         new:
           type: array
           items:
-            $ref: "#/components/schemas/Good"
+            $ref: '#/components/schemas/Good'
 
     CreateOrderItem:
       type: object
@@ -666,19 +672,20 @@ components:
           minItems: 1
           maxItems: 50
           items:
-            $ref: "#/components/schemas/CreateOrderItem"
+            $ref: '#/components/schemas/CreateOrderItem'
         phone:
           type: string
-          description: 10–15 цифр; допускаются ведущий «+», пробелы, скобки и дефисы
+          description:
+            10–15 цифр; допускаются ведущий «+», пробелы, скобки и дефисы
           minLength: 10
           maxLength: 32
           pattern: '^\+?[0-9() \-]+$'
-          examples: ["+7 (999) 123-45-67"]
+          examples: ['+7 (999) 123-45-67']
         email:
           type: string
           format: email
           maxLength: 254
-          default: ""
+          default: ''
         delivery:
           type: string
           enum: [pickup, delivery]
@@ -686,7 +693,7 @@ components:
           type: string
           maxLength: 500
           description: Обязателен при delivery, игнорируется при pickup
-          default: ""
+          default: ''
         payment:
           type: string
           enum: [card, cash]
@@ -731,7 +738,7 @@ components:
         number:
           type: integer
           format: int64
-          description: "Номер заказа: 100000 + внутренний id"
+          description: 'Номер заказа: 100000 + внутренний id'
         createdAt:
           type: string
           format: date-time
@@ -759,7 +766,7 @@ components:
         items:
           type: array
           items:
-            $ref: "#/components/schemas/OrderItem"
+            $ref: '#/components/schemas/OrderItem'
 
     ErrorEnvelope:
       type: object

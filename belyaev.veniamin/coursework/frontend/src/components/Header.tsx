@@ -35,41 +35,77 @@ export function Header() {
           <NavLink
             to="/catalog"
             className={({isActive}) =>
-              classNames('nav-link', 'nav-link-catalog', (isActive || location.pathname.startsWith('/catalog')) && 'is-active')
+              classNames(
+                'nav-link',
+                'nav-link-catalog',
+                (isActive || location.pathname.startsWith('/catalog')) &&
+                  'is-active',
+              )
             }
           >
-            <img src="/assets/icons/catalog.svg" alt="" width="17" height="17" />
-            <span>Каталог</span>
+            <img
+              src="/assets/icons/catalog.svg"
+              alt=""
+              width="17"
+              height="17"
+            />
+            <span className="nav-label">Каталог</span>
           </NavLink>
 
           {user ? (
             <>
               <NavLink
                 to="/cart"
-                className={({isActive}) => classNames('nav-link', 'nav-link-cart', (isActive || location.pathname.startsWith('/cart') || location.pathname.startsWith('/orders')) && 'is-active')}
+                className={({isActive}) =>
+                  classNames(
+                    'nav-link',
+                    'nav-link-cart',
+                    (isActive ||
+                      location.pathname.startsWith('/cart') ||
+                      location.pathname.startsWith('/orders')) &&
+                      'is-active',
+                  )
+                }
                 aria-label={`Корзина${totalCount ? `, товаров: ${totalCount}` : ''}`}
               >
                 <CartIcon width={21} height={21} />
                 <span className="cart-label">Корзина</span>
-                {totalCount > 0 && <span className="cart-badge">{totalCount}</span>}
+                {totalCount > 0 && (
+                  <span className="cart-badge">{totalCount}</span>
+                )}
               </NavLink>
               <span className="header-divider" aria-hidden="true" />
-              <button className="nav-link nav-button" type="button" onClick={handleLogout} disabled={busy}>
+              <button
+                className="nav-link nav-button"
+                type="button"
+                onClick={handleLogout}
+                disabled={busy}
+              >
                 <UserIcon width={18} height={18} />
-                <span>{busy ? 'Выходим…' : 'Выйти'}</span>
+                <span className="nav-label">{busy ? 'Выходим…' : 'Выйти'}</span>
               </button>
             </>
           ) : (
             <NavLink className="nav-link nav-login" to="/login">
               <UserIcon width={18} height={18} />
-              <span>Войти</span>
+              <span className="nav-label">Войти</span>
             </NavLink>
           )}
         </nav>
       </div>
-      <Modal open={Boolean(logoutError)} onClose={() => setLogoutError('')} title="Не удалось выйти">
+      <Modal
+        open={Boolean(logoutError)}
+        onClose={() => setLogoutError('')}
+        title="Не удалось выйти"
+      >
         <p className="modal-message">{logoutError}</p>
-        <button className="button button-primary" type="button" onClick={() => setLogoutError('')}>Понятно</button>
+        <button
+          className="button button-primary"
+          type="button"
+          onClick={() => setLogoutError('')}
+        >
+          Понятно
+        </button>
       </Modal>
     </header>
   );

@@ -11,9 +11,15 @@ describe('validatePhone', () => {
   it('reports empty and malformed numbers', () => {
     expect(validatePhone('')).toBe('Укажите номер телефона');
     expect(validatePhone('abc')).toBe('Введите корректный номер телефона');
-    expect(validatePhone('+7 999 123')).toBe('Введите корректный номер телефона');
-    expect(validatePhone('++7 999 123-45-67')).toBe('Введите корректный номер телефона');
-    expect(validatePhone('+7 (999 123-45-67')).toBe('Введите корректный номер телефона');
+    expect(validatePhone('+7 999 123')).toBe(
+      'Введите корректный номер телефона',
+    );
+    expect(validatePhone('++7 999 123-45-67')).toBe(
+      'Введите корректный номер телефона',
+    );
+    expect(validatePhone('+7 (999 123-45-67')).toBe(
+      'Введите корректный номер телефона',
+    );
   });
 });
 
@@ -27,10 +33,18 @@ describe('validateEmail', () => {
   it('rejects malformed addresses', () => {
     expect(validateEmail('not-an-email')).toBe('Введите корректный e-mail');
     expect(validateEmail('buyer@example')).toBe('Введите корректный e-mail');
-    expect(validateEmail('buyer..name@example.ru')).toBe('Введите корректный e-mail');
-    expect(validateEmail('buyer@-example.ru')).toBe('Введите корректный e-mail');
-    expect(validateEmail('buyer@example..ru')).toBe('Введите корректный e-mail');
+    expect(validateEmail('buyer..name@example.ru')).toBe(
+      'Введите корректный e-mail',
+    );
+    expect(validateEmail('buyer@-example.ru')).toBe(
+      'Введите корректный e-mail',
+    );
+    expect(validateEmail('buyer@example..ru')).toBe(
+      'Введите корректный e-mail',
+    );
     expect(validateEmail('buyer@example.c')).toBe('Введите корректный e-mail');
-    expect(validateEmail('buyer @example.ru')).toBe('Введите корректный e-mail');
+    expect(validateEmail('buyer @example.ru')).toBe(
+      'Введите корректный e-mail',
+    );
   });
 });

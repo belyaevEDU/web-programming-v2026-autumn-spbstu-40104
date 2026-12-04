@@ -26,7 +26,9 @@ interface CartContextValue {
   remove: (id: number) => void;
   removeMany: (ids: number[]) => void;
   clear: () => void;
-  removePurchased: (purchased: Array<{goodId: number; quantity: number}>) => void;
+  removePurchased: (
+    purchased: Array<{goodId: number; quantity: number}>,
+  ) => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -42,7 +44,9 @@ export function CartProvider({children}: {children: ReactNode}) {
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === CART_STORAGE_KEY) setItems(loadCart(username));
+      if (event.key === CART_STORAGE_KEY) {
+        setItems(loadCart(username));
+      }
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -64,8 +68,11 @@ export function CartProvider({children}: {children: ReactNode}) {
       const nextQuantity = clampQuantity(quantity);
       update((current) => {
         const next = {...current};
-        if (nextQuantity === 0) delete next[id];
-        else next[id] = nextQuantity;
+        if (nextQuantity === 0) {
+          delete next[id];
+        } else {
+          next[id] = nextQuantity;
+        }
         return next;
       });
     },
@@ -97,7 +104,9 @@ export function CartProvider({children}: {children: ReactNode}) {
     (ids: number[]) => {
       update((current) => {
         const next = {...current};
-        for (const id of ids) delete next[id];
+        for (const id of ids) {
+          delete next[id];
+        }
         return next;
       });
     },
@@ -111,14 +120,19 @@ export function CartProvider({children}: {children: ReactNode}) {
 
   // Only remove unchanged positions. Changes made in another tab or while a
   // request was in flight must not be silently discarded.
-  const removePurchased = useCallback((purchased: Array<{goodId: number; quantity: number}>) => {
-    const current = loadCart(username);
-    for (const item of purchased) {
-      if (current[item.goodId] === item.quantity) delete current[item.goodId];
-    }
-    saveCart(username, current);
-    setItems(current);
-  }, [username]);
+  const removePurchased = useCallback(
+    (purchased: Array<{goodId: number; quantity: number}>) => {
+      const current = loadCart(username);
+      for (const item of purchased) {
+        if (current[item.goodId] === item.quantity) {
+          delete current[item.goodId];
+        }
+      }
+      saveCart(username, current);
+      setItems(current);
+    },
+    [username],
+  );
 
   const totalCount = useMemo(
     () => Object.values(items).reduce((sum, quantity) => sum + quantity, 0),
@@ -137,7 +151,16 @@ export function CartProvider({children}: {children: ReactNode}) {
       clear,
       removePurchased,
     }),
-    [items, totalCount, setQuantity, add, remove, removeMany, clear, removePurchased],
+    [
+      items,
+      totalCount,
+      setQuantity,
+      add,
+      remove,
+      removeMany,
+      clear,
+      removePurchased,
+    ],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
@@ -145,6 +168,8 @@ export function CartProvider({children}: {children: ReactNode}) {
 
 export function useCart(): CartContextValue {
   const value = useContext(CartContext);
-  if (!value) throw new Error('useCart must be used inside CartProvider');
+  if (!value) {
+    throw new Error('useCart must be used inside CartProvider');
+  }
   return value;
 }

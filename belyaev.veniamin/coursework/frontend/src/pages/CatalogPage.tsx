@@ -29,11 +29,21 @@ interface DraftFilters {
 
 const PAGE_SIZE = 9;
 
-const sortOptions: Array<{id: string; label: string; sort: Sort; order: Order}> = [
+const sortOptions: Array<{
+  id: string;
+  label: string;
+  sort: Sort;
+  order: Order;
+}> = [
   {id: 'new', label: 'Новые', sort: 'new', order: 'desc'},
   {id: 'old', label: 'Сначала старые', sort: 'new', order: 'asc'},
   {id: 'popular', label: 'Популярные', sort: 'popularity', order: 'desc'},
-  {id: 'unpopular', label: 'Менее популярные', sort: 'popularity', order: 'asc'},
+  {
+    id: 'unpopular',
+    label: 'Менее популярные',
+    sort: 'popularity',
+    order: 'asc',
+  },
   {id: 'cheap', label: 'Подешевле', sort: 'price', order: 'asc'},
   {id: 'expensive', label: 'Подороже', sort: 'price', order: 'desc'},
 ];
@@ -41,7 +51,8 @@ const sortOptions: Array<{id: string; label: string; sort: Sort; order: Order}> 
 function parseApplied(params: URLSearchParams): AppliedFilters {
   const sortValue = params.get('sort');
   const orderValue = params.get('order');
-  const sort: Sort = sortValue === 'popularity' || sortValue === 'price' ? sortValue : 'new';
+  const sort: Sort =
+    sortValue === 'popularity' || sortValue === 'price' ? sortValue : 'new';
   const order: Order = orderValue === 'asc' ? 'asc' : 'desc';
   const priceMin = Number(params.get('price_min'));
   const priceMax = Number(params.get('price_max'));
@@ -49,8 +60,10 @@ function parseApplied(params: URLSearchParams): AppliedFilters {
   return {
     categories: params.getAll('category'),
     colors: params.getAll('color'),
-    priceMin: Number.isFinite(priceMin) && params.has('price_min') ? priceMin : null,
-    priceMax: Number.isFinite(priceMax) && params.has('price_max') ? priceMax : null,
+    priceMin:
+      Number.isFinite(priceMin) && params.has('price_min') ? priceMin : null,
+    priceMax:
+      Number.isFinite(priceMax) && params.has('price_max') ? priceMax : null,
     sort,
     order,
     page: Number.isInteger(page) && page > 0 ? page : 1,
@@ -61,31 +74,51 @@ function draftFromApplied(applied: AppliedFilters): DraftFilters {
   return {
     categories: applied.categories,
     colors: applied.colors,
-    priceMin: applied.priceMin === null ? '' : String(Math.floor(applied.priceMin / 100)),
-    priceMax: applied.priceMax === null ? '' : String(Math.floor(applied.priceMax / 100)),
+    priceMin:
+      applied.priceMin === null
+        ? ''
+        : String(Math.floor(applied.priceMin / 100)),
+    priceMax:
+      applied.priceMax === null
+        ? ''
+        : String(Math.floor(applied.priceMax / 100)),
   };
 }
 
 function buildSearch(applied: AppliedFilters): URLSearchParams {
   const params = new URLSearchParams();
-  for (const category of applied.categories) params.append('category', category);
-  for (const color of applied.colors) params.append('color', color);
-  if (applied.priceMin !== null) params.set('price_min', String(applied.priceMin));
-  if (applied.priceMax !== null) params.set('price_max', String(applied.priceMax));
+  for (const category of applied.categories) {
+    params.append('category', category);
+  }
+  for (const color of applied.colors) {
+    params.append('color', color);
+  }
+  if (applied.priceMin !== null) {
+    params.set('price_min', String(applied.priceMin));
+  }
+  if (applied.priceMax !== null) {
+    params.set('price_max', String(applied.priceMax));
+  }
   if (applied.sort !== 'new' || applied.order !== 'desc') {
     params.set('sort', applied.sort);
     params.set('order', applied.order);
   }
-  if (applied.page > 1) params.set('page', String(applied.page));
+  if (applied.page > 1) {
+    params.set('page', String(applied.page));
+  }
   return params;
 }
 
 function toggleValue(values: string[], value: string): string[] {
-  return values.includes(value) ? values.filter((item) => item !== value) : [...values, value];
+  return values.includes(value)
+    ? values.filter((item) => item !== value)
+    : [...values, value];
 }
 
 function pageItems(pages: number): Array<number | 'ellipsis'> {
-  if (pages <= 3) return Array.from({length: pages}, (_, index) => index + 1);
+  if (pages <= 3) {
+    return Array.from({length: pages}, (_, index) => index + 1);
+  }
   return [1, 2, 3, 'ellipsis', pages];
 }
 
@@ -93,8 +126,13 @@ export function CatalogPage() {
   usePageTitle('Каталог');
   const [searchParams, setSearchParams] = useSearchParams();
   const searchKey = searchParams.toString();
-  const applied = useMemo(() => parseApplied(new URLSearchParams(searchKey)), [searchKey]);
-  const [draft, setDraft] = useState<DraftFilters>(() => draftFromApplied(applied));
+  const applied = useMemo(
+    () => parseApplied(new URLSearchParams(searchKey)),
+    [searchKey],
+  );
+  const [draft, setDraft] = useState<DraftFilters>(() =>
+    draftFromApplied(applied),
+  );
   const [facets, setFacets] = useState<Facets | null>(null);
   const [pageData, setPageData] = useState<GoodPage | null>(null);
   const [selected, setSelected] = useState<Good | null>(null);
@@ -115,7 +153,11 @@ export function CatalogPage() {
       .then(setFacets)
       .catch((reason: unknown) => {
         if (!controller.signal.aborted) {
-          setError(reason instanceof Error ? reason.message : 'Не удалось загрузить фильтры.');
+          setError(
+            reason instanceof Error
+              ? reason.message
+              : 'Не удалось загрузить фильтры.',
+          );
         }
       });
     return () => controller.abort();
@@ -126,24 +168,33 @@ export function CatalogPage() {
     setLoading(true);
     setError('');
     api.catalog
-      .list({
-        categories: applied.categories,
-        colors: applied.colors,
-        priceMin: applied.priceMin,
-        priceMax: applied.priceMax,
-        sort: applied.sort,
-        order: applied.order,
-        page: applied.page,
-        pageSize: PAGE_SIZE,
-      }, controller.signal)
+      .list(
+        {
+          categories: applied.categories,
+          colors: applied.colors,
+          priceMin: applied.priceMin,
+          priceMax: applied.priceMax,
+          sort: applied.sort,
+          order: applied.order,
+          page: applied.page,
+          pageSize: PAGE_SIZE,
+        },
+        controller.signal,
+      )
       .then(setPageData)
       .catch((reason: unknown) => {
         if (!controller.signal.aborted) {
-          setError(reason instanceof Error ? reason.message : 'Не удалось загрузить каталог.');
+          setError(
+            reason instanceof Error
+              ? reason.message
+              : 'Не удалось загрузить каталог.',
+          );
         }
       })
       .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       });
     return () => controller.abort();
   }, [applied, reloadKey]);
@@ -153,7 +204,7 @@ export function CatalogPage() {
       const next: AppliedFilters = {
         ...applied,
         ...changes,
-        page: resetPage ? 1 : changes.page ?? applied.page,
+        page: resetPage ? 1 : (changes.page ?? applied.page),
       };
       setSearchParams(buildSearch(next), {replace: true});
     },
@@ -165,7 +216,10 @@ export function CatalogPage() {
     const maxRub = draft.priceMax.trim();
     const min = minRub === '' ? null : Number(minRub);
     const max = maxRub === '' ? null : Number(maxRub);
-    if ((min !== null && (!Number.isFinite(min) || min < 0)) || (max !== null && (!Number.isFinite(max) || max < 0))) {
+    if (
+      (min !== null && (!Number.isFinite(min) || min < 0)) ||
+      (max !== null && (!Number.isFinite(max) || max < 0))
+    ) {
       setFilterError('Цена должна быть неотрицательным числом.');
       return;
     }
@@ -196,7 +250,9 @@ export function CatalogPage() {
     <section className="container catalog-page">
       <div className="page-heading">
         <h1 className="page-title">Каталог товаров</h1>
-        <span className="catalog-total">{pageData ? itemCountLabel(pageData.total) : '…'}</span>
+        <span className="catalog-total">
+          {pageData ? itemCountLabel(pageData.total) : '…'}
+        </span>
       </div>
 
       <div className="sort-row" role="group" aria-label="Сортировка товаров">
@@ -204,8 +260,13 @@ export function CatalogPage() {
           <button
             key={option.id}
             type="button"
-            className={classNames('chip', activeSort === option.id && 'is-active')}
-            onClick={() => updateApplied({sort: option.sort, order: option.order})}
+            className={classNames(
+              'chip',
+              activeSort === option.id && 'is-active',
+            )}
+            onClick={() =>
+              updateApplied({sort: option.sort, order: option.order})
+            }
           >
             {option.label}
           </button>
@@ -217,19 +278,33 @@ export function CatalogPage() {
           {error && (
             <div className="alert alert-error" role="alert">
               <span>{error}</span>
-              <button className="button button-secondary button-small" type="button" onClick={() => setReloadKey((v) => v + 1)}>
+              <button
+                className="button button-secondary button-small"
+                type="button"
+                onClick={() => setReloadKey((v) => v + 1)}
+              >
                 Повторить
               </button>
             </div>
           )}
 
           {loading ? (
-            <div className="page-loader page-loader-inline" role="status"><span className="spinner" /> Загружаем товары…</div>
+            <div className="page-loader page-loader-inline" role="status">
+              <span className="spinner" /> Загружаем товары…
+            </div>
           ) : pageData && pageData.items.length === 0 ? (
             <div className="catalog-empty">
               <h2>Товары по вашему запросу не найдены</h2>
-              <p>Попробуйте изменить цену или выбрать другие категории и цвета.</p>
-              <button className="button button-primary" type="button" onClick={resetFilters}>Сбросить фильтры</button>
+              <p>
+                Попробуйте изменить цену или выбрать другие категории и цвета.
+              </p>
+              <button
+                className="button button-primary"
+                type="button"
+                onClick={resetFilters}
+              >
+                Сбросить фильтры
+              </button>
             </div>
           ) : (
             <>
@@ -243,13 +318,23 @@ export function CatalogPage() {
                 <nav className="pagination" aria-label="Страницы каталога">
                   {pageItems(pageData.pages).map((item, index) =>
                     item === 'ellipsis' ? (
-                      <span className="pagination-ellipsis" key={`ellipsis-${index}`}>…</span>
+                      <span
+                        className="pagination-ellipsis"
+                        key={`ellipsis-${index}`}
+                      >
+                        …
+                      </span>
                     ) : (
                       <button
                         key={item}
                         type="button"
-                        className={classNames('pagination-page', item === applied.page && 'is-active')}
-                        aria-current={item === applied.page ? 'page' : undefined}
+                        className={classNames(
+                          'pagination-page',
+                          item === applied.page && 'is-active',
+                        )}
+                        aria-current={
+                          item === applied.page ? 'page' : undefined
+                        }
                         onClick={() => updateApplied({page: item}, false)}
                       >
                         {item}
@@ -271,8 +356,15 @@ export function CatalogPage() {
                 <input
                   inputMode="numeric"
                   value={draft.priceMin}
-                  placeholder={facets ? String(Math.floor(facets.priceMin / 100)) : '0'}
-                  onChange={(event) => setDraft((current) => ({...current, priceMin: event.target.value.replace(/[^\d]/g, '')}))}
+                  placeholder={
+                    facets ? String(Math.floor(facets.priceMin / 100)) : '0'
+                  }
+                  onChange={(event) =>
+                    setDraft((current) => ({
+                      ...current,
+                      priceMin: event.target.value.replace(/[^\d]/g, ''),
+                    }))
+                  }
                 />
               </label>
               <label>
@@ -280,14 +372,22 @@ export function CatalogPage() {
                 <input
                   inputMode="numeric"
                   value={draft.priceMax}
-                  placeholder={facets ? String(Math.ceil(facets.priceMax / 100)) : '0'}
-                  onChange={(event) => setDraft((current) => ({...current, priceMax: event.target.value.replace(/[^\d]/g, '')}))}
+                  placeholder={
+                    facets ? String(Math.ceil(facets.priceMax / 100)) : '0'
+                  }
+                  onChange={(event) =>
+                    setDraft((current) => ({
+                      ...current,
+                      priceMax: event.target.value.replace(/[^\d]/g, ''),
+                    }))
+                  }
                 />
               </label>
             </div>
             {facets && (
               <p className="filter-hint">
-                Доступный диапазон: {formatPrice(facets.priceMin)} — {formatPrice(facets.priceMax)}
+                Доступный диапазон: {formatPrice(facets.priceMin)} —{' '}
+                {formatPrice(facets.priceMax)}
               </p>
             )}
           </div>
@@ -300,7 +400,12 @@ export function CatalogPage() {
                   <input
                     type="checkbox"
                     checked={draft.categories.includes(category)}
-                    onChange={() => setDraft((current) => ({...current, categories: toggleValue(current.categories, category)}))}
+                    onChange={() =>
+                      setDraft((current) => ({
+                        ...current,
+                        categories: toggleValue(current.categories, category),
+                      }))
+                    }
                   />
                   <span>{category}</span>
                 </label>
@@ -316,20 +421,47 @@ export function CatalogPage() {
                   <input
                     type="checkbox"
                     checked={draft.colors.includes(color)}
-                    onChange={() => setDraft((current) => ({...current, colors: toggleValue(current.colors, color)}))}
+                    onChange={() =>
+                      setDraft((current) => ({
+                        ...current,
+                        colors: toggleValue(current.colors, color),
+                      }))
+                    }
                   />
-                  <span className="color-swatch" data-color={color} aria-hidden="true" />
+                  <span
+                    className="color-swatch"
+                    data-color={color}
+                    aria-hidden="true"
+                  />
                   <span>{color}</span>
                 </label>
               ))}
             </div>
           </fieldset>
 
-          <p className="filter-hint">Если ничего не выбрано, отображаются все варианты.</p>
-          {filterError && <p className="field-error" role="alert">{filterError}</p>}
+          <p className="filter-hint">
+            Если ничего не выбрано, отображаются все варианты.
+          </p>
+          {filterError && (
+            <p className="field-error" role="alert">
+              {filterError}
+            </p>
+          )}
           <div className="filter-actions">
-            <button className="button button-primary" type="button" onClick={applyFilters}>Показать</button>
-            <button className="button button-secondary" type="button" onClick={resetFilters}>Сбросить</button>
+            <button
+              className="button button-primary"
+              type="button"
+              onClick={applyFilters}
+            >
+              Показать
+            </button>
+            <button
+              className="button button-secondary"
+              type="button"
+              onClick={resetFilters}
+            >
+              Сбросить
+            </button>
           </div>
         </aside>
       </div>

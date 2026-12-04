@@ -20,16 +20,24 @@ export function LoginPage() {
   const [serverError, setServerError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) {
+    return <Navigate to="/" replace />;
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors: FieldErrors = {};
-    if (!username.trim()) nextErrors.username = 'Заполните обязательное поле';
-    if (!password) nextErrors.password = 'Заполните обязательное поле';
+    if (!username.trim()) {
+      nextErrors.username = 'Заполните обязательное поле';
+    }
+    if (!password) {
+      nextErrors.password = 'Заполните обязательное поле';
+    }
     setErrors(nextErrors);
     setServerError('');
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextErrors).length > 0) {
+      return;
+    }
 
     setBusy(true);
     try {
@@ -46,7 +54,9 @@ export function LoginPage() {
           setServerError(error.message);
         }
       } else {
-        setServerError('Не удалось подключиться к серверу. Проверьте соединение.');
+        setServerError(
+          'Не удалось подключиться к серверу. Проверьте соединение.',
+        );
       }
     } finally {
       setBusy(false);
@@ -59,7 +69,9 @@ export function LoginPage() {
         <div className="login-copy">
           <p className="eyebrow">Gadget Hub</p>
           <h1>Добро пожаловать!</h1>
-          <p>Войдите, чтобы открыть каталог, собрать корзину и оформить заказ.</p>
+          <p className="login-copy-text">
+            Войдите, чтобы открыть каталог, собрать корзину и оформить заказ.
+          </p>
           <img src="/assets/banner.webp" alt="" width="1240" height="560" />
         </div>
 
@@ -75,12 +87,20 @@ export function LoginPage() {
               value={username}
               onChange={(event) => {
                 setUsername(event.target.value);
-                if (errors.username) setErrors((current) => ({...current, username: undefined}));
+                if (errors.username) {
+                  setErrors((current) => ({...current, username: undefined}));
+                }
               }}
               aria-invalid={Boolean(errors.username)}
-              aria-describedby={errors.username ? 'login-username-error' : undefined}
+              aria-describedby={
+                errors.username ? 'login-username-error' : undefined
+              }
             />
-            {errors.username && <p className="field-error" id="login-username-error">{errors.username}</p>}
+            {errors.username && (
+              <p className="field-error" id="login-username-error">
+                {errors.username}
+              </p>
+            )}
           </div>
 
           <div className={`form-field ${errors.password ? 'has-error' : ''}`}>
@@ -94,24 +114,46 @@ export function LoginPage() {
               value={password}
               onChange={(event) => {
                 setPassword(event.target.value);
-                if (errors.password) setErrors((current) => ({...current, password: undefined}));
+                if (errors.password) {
+                  setErrors((current) => ({...current, password: undefined}));
+                }
               }}
               aria-invalid={Boolean(errors.password)}
-              aria-describedby={errors.password ? 'login-password-error' : undefined}
+              aria-describedby={
+                errors.password ? 'login-password-error' : undefined
+              }
             />
-            {errors.password && <p className="field-error" id="login-password-error">{errors.password}</p>}
+            {errors.password && (
+              <p className="field-error" id="login-password-error">
+                {errors.password}
+              </p>
+            )}
           </div>
 
-          <button className="button button-primary button-block" type="submit" disabled={busy}>
+          <button
+            className="button button-primary button-block"
+            type="submit"
+            disabled={busy}
+          >
             {busy ? 'Входим…' : 'Войти'}
           </button>
-          <p className="login-hint">Для демонстрации используйте учётные данные из README проекта.</p>
+          <p className="login-hint">
+            Для демонстрации используйте учётные данные из README проекта.
+          </p>
         </form>
       </div>
 
-      <Modal open={Boolean(serverError)} onClose={() => setServerError('')} title="Не удалось войти">
+      <Modal
+        open={Boolean(serverError)}
+        onClose={() => setServerError('')}
+        title="Не удалось войти"
+      >
         <p className="modal-message">{serverError}</p>
-        <button className="button button-primary" type="button" onClick={() => setServerError('')}>
+        <button
+          className="button button-primary"
+          type="button"
+          onClick={() => setServerError('')}
+        >
           Понятно
         </button>
       </Modal>
