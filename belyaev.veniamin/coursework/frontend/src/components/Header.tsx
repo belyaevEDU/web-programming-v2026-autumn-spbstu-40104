@@ -69,7 +69,7 @@ export function Header() {
                 aria-label={`Корзина${totalCount ? `, товаров: ${totalCount}` : ''}`}
               >
                 <CartIcon width={21} height={21} />
-                <span className="cart-label">Корзина</span>
+                <span className="nav-label cart-label">Корзина</span>
                 {totalCount > 0 && (
                   <span className="cart-badge">{totalCount}</span>
                 )}

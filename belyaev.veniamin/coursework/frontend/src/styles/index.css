@@ -174,7 +174,7 @@ fieldset {
   border: 0;
   border-radius: 12px;
   background: transparent;
-  color: var(--ink-soft);
+  color: var(--blue);
   font-size: 15px;
   font-weight: 500;
   transition:
@@ -182,19 +182,17 @@ fieldset {
     background var(--motion-fast) ease;
 }
 
-.nav-link:hover,
+.nav-link:hover {
+  background: var(--line);
+}
+
 .nav-link.is-active {
-  color: var(--blue);
   background: var(--blue-soft);
 }
 
 .nav-link-catalog img {
   width: 17px;
   height: 17px;
-}
-
-.nav-link-cart {
-  color: var(--ink);
 }
 
 .cart-badge {
@@ -2045,11 +2043,8 @@ fieldset {
     font-size: 13px;
   }
 
-  .nav-label {
-    display: none;
-  }
-
-  .nav-link-cart .cart-label {
+  .nav-label,
+  .cart-label {
     display: none;
   }
 
